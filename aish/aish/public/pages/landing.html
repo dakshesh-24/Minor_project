@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Website Analyzer — Instant SEO Audit Tool</title>
+  <meta name="description" content="Free SEO analyzer tool. Scan any website and get an instant SEO score with 12+ pro checks, AI insights, and PDF reports.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEO Website Analyzer — Instant SEO Audit Tool">
+  <meta property="og:description" content="Free SEO analyzer tool. Scan any website and get an instant SEO score with 12+ pro checks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+  <div class="ambient"><canvas id="particle-canvas" class="ambient__particles"></canvas><div class="ambient__orb ambient__orb--1"></div><div class="ambient__orb ambient__orb--2"></div><div class="ambient__orb ambient__orb--3"></div><div class="ambient__grid"></div></div>
+
+  <!-- Nav -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__brand">
+        <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>SEO Analyzer</span>
+      </a>
+      <div class="nav__actions">
+        <div class="nav__links" id="nav-links">
+          <a href="/">Home</a>
+          <a href="/analyzer">Analyzer</a>
+          <a href="/performance-metrics">Performance</a>
+          <a href="/broken-links">Links</a>
+          <a href="/crawl-files">Robots/Sitemap</a>
+          <a href="/whois-lookup">Whois</a>
+          <a href="/keyword-density">Keywords</a>
+          <a href="/history-page">History</a>
+          <a href="/support">Support</a>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3"/></svg>
+        </button>
+        <button class="nav__hamburger" id="nav-hamburger" title="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero__inner">
+      <span class="hero__pill">AI-Powered SEO Analysis</span>
+      <h1 class="hero__h1">Instant Website SEO <span class="hero__gradient">Analysis</span></h1>
+      <p class="hero__sub">Scan any website, get a comprehensive SEO score, and improve your rankings with AI-powered insights, detailed reports, and actionable recommendations.</p>
+      <div class="landing-cta-row" id="landing-cta">
+        <a href="/signup" class="btn-primary" id="cta-signup">Sign Up Free</a>
+        <a href="/login" class="btn-secondary" id="cta-login">Log In</a>
+      </div>
+      <div class="stats-bar">
+        <span class="stats-bar__item"><strong>12+</strong> Pro Checks</span>
+        <span class="stats-bar__sep"></span>
+        <span class="stats-bar__item"><strong>100</strong> Point Scale</span>
+        <span class="stats-bar__sep"></span>
+        <span class="stats-bar__item"><strong>AI</strong> Insights</span>
+        <span class="stats-bar__sep"></span>
+        <span class="stats-bar__item"><strong>PDF</strong> Reports</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+      <h2>What We Analyze</h2>
+      <p class="section-sub">Comprehensive on-page SEO audit covering every critical ranking factor.</p>
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></div>
+          <div class="feature-title">Title & Meta Tags</div>
+          <div class="feature-desc">Validate length, keyword placement, and search snippet optimization.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div class="feature-title">Technical SEO</div>
+          <div class="feature-desc">HTTPS, viewport, canonical tags, robots meta, and language attributes.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+          <div class="feature-title">Image Analysis</div>
+          <div class="feature-desc">Detect missing alt text and accessibility issues across all images.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div class="feature-title">Content Metrics</div>
+          <div class="feature-desc">Word count, readability grade, keyword density, and content depth analysis.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+          <div class="feature-title">Link Checker</div>
+          <div class="feature-desc">Crawl and validate internal and external links for broken responses.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          <div class="feature-title">PDF Reports</div>
+          <div class="feature-desc">Export professional one-page audit summaries for clients and teams.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="steps-section">
+      <h2>How It Works</h2>
+      <p class="section-sub">Three simple steps to a better-ranking website.</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Create Account</div>
+          <div class="step-desc">Sign up in seconds — just a name, email, and password. No credit card required.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">Enter Any URL</div>
+          <div class="step-desc">Paste the full URL of any page you want to audit. Add an optional target keyword.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Get Insights</div>
+          <div class="step-desc">Receive a detailed score breakdown, issues list, AI recommendations, and export-ready reports.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+      <h2>Ready to Improve Your SEO?</h2>
+      <p>Join thousands of webmasters who trust SEO Analyzer for their audits.</p>
+      <div class="landing-cta-row" id="landing-cta-bottom">
+        <a href="/signup" class="btn-primary" id="cta-signup-bottom">Sign Up Free</a>
+        <a href="/login" class="btn-secondary" id="cta-login-bottom">Log In</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>SEO Analyzer</span>
+      </div>
+      <div class="footer__links">
+        <a href="/analyzer">Analyzer</a>
+        <a href="/performance-metrics">Performance</a>
+        <a href="/broken-links">Broken Links</a>
+        <a href="/crawl-files">Robots/Sitemap</a>
+        <a href="/whois-lookup">Whois</a>
+        <a href="/keyword-density">Keywords</a>
+        <a href="/support">Support</a>
+      </div>
+      <p class="footer__copy">&copy; 2026 SEO Website Analyzer &middot; Node.js &middot; Express &middot; Cheerio</p>
+    </div>
+  </footer>
+
+  <script src="/js/nav-menu.js"></script>
+  <script>
+    const THEME_KEY = 'seo-analyzer-theme';
+    const html = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    const saved = localStorage.getItem(THEME_KEY);
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    function applyTheme(theme) { if (theme === 'light') { html.dataset.theme = 'light'; } else { delete html.dataset.theme; } }
+    if (saved) applyTheme(saved); else applyTheme(prefersLight ? 'light' : 'dark');
+    btn.addEventListener('click', () => { const isLight = html.dataset.theme === 'light'; const newTheme = isLight ? 'dark' : 'light'; applyTheme(newTheme); localStorage.setItem(THEME_KEY, newTheme); });
+    window.addEventListener('scroll', () => { if (window.scrollY > 20) document.querySelector('.nav').classList.add('scrolled'); else document.querySelector('.nav').classList.remove('scrolled'); });
+
+    // Auth-aware CTAs: swap to "Go to Dashboard" if logged in
+    (async function() {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (res.ok && data.user) {
+          document.querySelectorAll('#cta-signup, #cta-signup-bottom').forEach(el => {
+            el.href = '/analyzer';
+            el.textContent = 'Go to Analyzer';
+          });
+          document.querySelectorAll('#cta-login, #cta-login-bottom').forEach(el => {
+            el.href = '/account';
+            el.textContent = 'My Account';
+          });
+        }
+      } catch {}
+    })();
+  </script>
+</body>
+</html>

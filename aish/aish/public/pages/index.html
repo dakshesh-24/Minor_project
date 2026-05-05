@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO Website Analyzer — Instant SEO Audit</title>
+  <meta name="description" content="Scan any webpage and get an instant SEO score with actionable suggestions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SEO Website Analyzer — Instant SEO Audit" />
+  <meta property="og:description" content="Scan any webpage and get an instant SEO score with actionable suggestions." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SEO Website Analyzer — Instant SEO Audit" />
+  <meta name="twitter:description" content="Scan any webpage and get an instant SEO score with actionable suggestions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/style.css" />
+</head>
+<body>
+
+  <!-- Splash / Loading Screen -->
+  <div class="splash" id="splash">
+    <div class="splash__inner">
+      <div class="splash__logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <h2 class="splash__title">SEO Analyzer</h2>
+      <div class="splash__bar"><div class="splash__bar-fill" id="splash-bar"></div></div>
+      <p class="splash__status" id="splash-status">Initializing AI engine...</p>
+    </div>
+  </div>
+
+  <!-- Ambient background -->
+  <div class="ambient" aria-hidden="true">
+    <canvas id="particle-canvas" class="ambient__particles"></canvas>
+    <div class="ambient__orb ambient__orb--1"></div>
+    <div class="ambient__orb ambient__orb--2"></div>
+    <div class="ambient__orb ambient__orb--3"></div>
+    <div class="ambient__grid"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__brand">
+        <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>SEO Analyzer</span>
+      </a>
+      <div class="nav__actions">
+        <div class="nav__links" id="nav-links">
+          <a href="/">Home</a>
+          <a href="#analyze">Analyze</a>
+          <a href="/performance-metrics">Performance</a>
+          <a href="/broken-links">Links</a>
+          <a href="/crawl-files">Robots/Sitemap</a>
+          <a href="/whois-lookup">Whois</a>
+          <a href="/keyword-density">Keywords</a>
+          <a href="#results-section">Results</a>
+          <a href="/history-page">History</a>
+          <a href="/support">Support</a>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav__hamburger" id="nav-hamburger" title="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero__inner">
+      <span class="hero__pill">AI-Powered SEO Analysis</span>
+      <h1 class="hero__h1">Website SEO <span class="hero__gradient">Analyzer</span></h1>
+      <p class="hero__sub">Enter any URL to instantly audit on-page SEO signals. Get a score from 0 – 100 with advanced metrics, social previews, readability stats, and deep-dive technical analysis.</p>
+      <div class="hero__stats">
+        <div class="hero__stat"><strong>12+</strong> Pro Checks</div>
+        <div class="hero__stat-sep"></div>
+        <div class="hero__stat"><strong>100</strong> Point Scale</div>
+        <div class="hero__stat-sep"></div>
+        <div class="hero__stat"><strong>AI</strong> Insights</div>
+        <div class="hero__stat-sep"></div>
+        <div class="hero__stat"><strong>Instant</strong> Results</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Analyze -->
+    <section class="panel" id="analyze">
+      <h2 class="panel__title">Run an SEO Audit</h2>
+      <p class="panel__desc">Paste the full URL including https:// and click Analyze.</p>
+      <form id="analyze-form" autocomplete="off">
+        <div class="url-bar">
+          <svg class="url-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg>
+          <input type="url" id="url-input" placeholder="https://example.com" required/>
+          <button type="submit" id="analyze-btn" class="btn-primary btn-ring-wrap">
+            <svg class="btn-ring" viewBox="0 0 44 44" id="btn-ring"><circle cx="22" cy="22" r="20" fill="none" stroke="rgba(0,212,170,.25)" stroke-width="3"/><circle cx="22" cy="22" r="20" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="125.66" stroke-dashoffset="125.66" stroke-linecap="round" id="btn-ring-fill"/></svg>
+            <span id="btn-label">Analyze</span>
+            <span id="btn-spinner" class="spinner-wrap" hidden><span class="spinner"></span></span>
+          </button>
+        </div>
+        <div class="url-bar url-bar--secondary" style="margin-top: 0.75rem;">
+          <svg class="url-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M9 17h6"/><path d="M13 13h6"/><path d="M13 21v-6"/><path d="M19 19h6"/></svg>
+          <input type="text" id="keyword-input" placeholder="Target keyword (optional)" />
+        </div>
+      </form>
+      <p id="error-msg" class="error" hidden></p>
+    </section>
+
+    <!-- Competitor Comparison -->
+    <section class="panel" id="compare-section">
+      <h2 class="panel__title">Competitor Comparison</h2>
+      <p class="panel__desc">Compare two URLs side-by-side to benchmark SEO performance.</p>
+      <form id="compare-form" autocomplete="off">
+        <div class="compare-row">
+          <div class="url-bar url-bar--sm">
+            <input type="url" id="compare-url-a" placeholder="URL A — https://yoursite.com" required/>
+          </div>
+          <span class="compare-vs">vs</span>
+          <div class="url-bar url-bar--sm">
+            <input type="url" id="compare-url-b" placeholder="URL B — https://competitor.com" required/>
+          </div>
+          <button type="submit" class="btn-primary btn-primary--sm" id="compare-btn">Compare</button>
+        </div>
+      </form>
+      <div id="compare-result" hidden></div>
+    </section>
+
+    <!-- Results -->
+    <section id="results-section" hidden>
+
+      <!-- Score + Stats -->
+      <div class="result-top">
+        <div class="panel score-panel">
+          <div class="score-ring">
+            <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52"/></svg>
+            <span class="ring-num" id="ring-num">0</span>
+          </div>
+          <p class="score-grade" id="score-grade">&mdash;</p>
+          <p class="score-url" id="score-url"></p>
+          <p class="score-date" id="score-date"></p>
+          <p class="score-rt" id="score-rt"></p>
+        </div>
+
+        <div class="quick-stats" id="quick-stats">
+          <div class="qs" data-tip="The HTML title tag shown in search results and browser tabs. Ideal length: 30-60 chars.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+            <div class="qs__body"><span class="qs__label">Title Tag</span><span class="qs__val" id="qs-title">&mdash;</span></div>
+          </div>
+          <div class="qs" data-tip="The meta description appears below the title in search results. Ideal length: 120-160 chars.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" rx="2" width="18" height="18"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            <div class="qs__body"><span class="qs__label">Meta Description</span><span class="qs__val" id="qs-meta">&mdash;</span></div>
+          </div>
+          <div class="qs" data-tip="Total number of words in the page body. 300+ words is recommended for SEO.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <div class="qs__body"><span class="qs__label">Word Count</span><span class="qs__val" id="qs-words">&mdash;</span></div>
+          </div>
+          <div class="qs" data-tip="H1 tags and heading hierarchy. Use exactly one H1 and maintain a logical h1>h2>h3 order.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h12"/><path d="M6 4v16"/><path d="M18 4v16"/></svg>
+            <div class="qs__body"><span class="qs__label">Headings</span><span class="qs__val" id="qs-headings">&mdash;</span></div>
+          </div>
+          <div class="qs" data-tip="Images without alt attributes hurt accessibility and miss SEO opportunities from image search.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <div class="qs__body"><span class="qs__label">Images</span><span class="qs__val" id="qs-images">&mdash;</span></div>
+          </div>
+          <div class="qs" data-tip="Internal links help distribute page authority. External links to authoritative sites build credibility.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <div class="qs__body"><span class="qs__label">Links</span><span class="qs__val" id="qs-links">&mdash;</span></div>
+          </div>
+          <div class="qs" data-tip="Canonical, robots meta, viewport, HTTPS, language tag, and favicons.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <div class="qs__body"><span class="qs__label">Technical</span><span class="qs__val" id="qs-tech">&mdash;</span></div>
+          </div>
+          <div class="qs" data-tip="Flesch-Kincaid Readability Grade Level and content depth.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <div class="qs__body"><span class="qs__label">Readability</span><span class="qs__val" id="qs-read">&mdash;</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breakdown -->
+      <div class="panel" id="breakdown-panel">
+        <h2 class="panel__title">Score Breakdown</h2>
+        <p class="panel__desc">How each category contributes to your overall score based on the 100-point scale.</p>
+        <div id="breakdown-bars" class="bars"></div>
+      </div>
+
+      <!-- NEW: Page Screenshot & Basic Summary -->
+      <div class="panel" id="preview-panel" hidden>
+        <h2 class="panel__title">Visual Preview</h2>
+        <p class="panel__desc">How the crawler saw the rendered page.</p>
+        <div class="preview-img-box">
+          <img id="page-screenshot" src="" alt="Page Screenshot" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        </div>
+      </div>
+
+      <!-- NEW: URL Analysis & Tech Deep Dive Grid -->
+      <div class="grid-2col">
+        <div class="panel">
+          <h2 class="panel__title">Technical SEO & Architecture</h2>
+          <p class="panel__desc">Foundational metrics for search engine crawlers.</p>
+          <ul class="prop-list" id="diag-tech"></ul>
+          
+          <h3 style="margin-top: 1.5rem; font-size: 1rem; color: var(--accent);">Code Quality & Bloat</h3>
+          <ul class="prop-list" id="diag-code"></ul>
+        </div>
+        <div class="panel">
+          <h2 class="panel__title">Content & Readability Stats</h2>
+          <p class="panel__desc">Engagement and comprehension metrics.</p>
+          <ul class="prop-list" id="diag-content"></ul>
+
+          <h3 style="margin-top: 1.5rem; font-size: 1rem; color: var(--accent);">External Integrations</h3>
+          <ul class="prop-list" id="diag-social-links"></ul>
+        </div>
+      </div>
+
+      <!-- Content Quality Panel -->
+      <div class="panel" id="content-quality-panel">
+        <h2 class="panel__title">Content Quality</h2>
+        <p class="panel__desc">Analyze sentence structure, paragraph sizes, and keyword naturalness.</p>
+      </div>
+
+      <!-- Keywords -->
+      <div class="panel" id="keywords-panel">
+        <h2 class="panel__title">Keyword Density</h2>
+        <p class="panel__desc">Top keywords detected on the page ranked by frequency.</p>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Keyword</th><th>Count</th><th>Density</th><th>Distribution</th></tr></thead>
+            <tbody id="kw-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NEW: Headings Tree -->
+      <div class="panel" id="headings-panel">
+        <h2 class="panel__title">Headings Structure</h2>
+        <p class="panel__desc">Document outline interpreted by screen readers and search bots.</p>
+        <div class="headings-tree" id="headings-tree"></div>
+      </div>
+
+      <!-- NEW: Structured Data -->
+      <div class="panel" id="schema-panel">
+        <h2 class="panel__title">Structured Data (Schema.org)</h2>
+        <p class="panel__desc">JSON-LD data structures detected on the page for rich snippets.</p>
+        <div class="schema-view" id="schema-view"></div>
+      </div>
+
+      <!-- Issues -->
+      <div class="panel" id="issues-panel">
+        <div class="panel__title-row"><h2 class="panel__title">Issues Found</h2><span class="pill pill--red" id="issue-count">0</span></div>
+        <p class="panel__desc">Critical and moderate SEO problems detected on the page.</p>
+        <ul class="checklist checklist--red" id="issue-list"></ul>
+      </div>
+
+      <!-- Suggestions -->
+      <div class="panel" id="suggestions-panel">
+        <div class="panel__title-row"><h2 class="panel__title">Recommendations</h2><span class="pill pill--green" id="suggestion-count">0</span></div>
+        <p class="panel__desc">Actionable improvements to boost your SEO ranking.</p>
+        <ul class="checklist checklist--green" id="suggestion-list"></ul>
+      </div>
+
+      <!-- AI Insights -->
+      <div class="panel ai-panel" id="ai-panel" hidden>
+        <div class="panel__title-row">
+          <h2 class="panel__title">AI Insights</h2>
+          <span class="pill pill--ai">Powered by AI</span>
+        </div>
+        <p class="panel__desc">Our AI engine analyzed your page and generated personalized recommendations.</p>
+        <div class="ai-body" id="ai-body">
+          <div class="ai-cursor"></div>
+        </div>
+      </div>
+
+      <!-- Export -->
+      <div class="center-row">
+        <button class="btn-outline" id="export-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export JSON</button>
+        <button class="btn-outline" id="print-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print Report</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>SEO Analyzer</span></div>
+      <div class="footer__links"><a href="/">Landing</a><a href="#analyze">Analyze</a><a href="/performance-metrics">Performance</a><a href="/broken-links">Links</a><a href="/crawl-files">Robots/Sitemap</a><a href="/whois-lookup">Whois</a><a href="/keyword-density">Keywords</a><a href="/history-page">History</a><a href="/support">Support</a></div>
+      <p class="footer__copy">&copy; 2026 SEO Website Analyzer &middot; Node.js &middot; Express &middot; Cheerio</p>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-top FAB -->
+  <button class="scroll-top" id="scroll-top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="/js/nav-menu.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/script.js"></script>
+</body>
+</html>

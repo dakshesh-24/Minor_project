@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan History - SEO Website Analyzer</title>
+  <meta name="description" content="View and manage previous SEO scan reports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+  <div class="ambient"><canvas id="particle-canvas" class="ambient__particles"></canvas><div class="ambient__orb ambient__orb--1"></div><div class="ambient__orb ambient__orb--2"></div><div class="ambient__orb ambient__orb--3"></div><div class="ambient__grid"></div></div>
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__brand">
+        <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>SEO Analyzer</span>
+      </a>
+      <div class="nav__actions">
+        <div class="nav__links">
+          <a href="/">Landing</a>
+          <a href="/analyzer">Analyzer</a>
+          <a href="/performance-metrics">Performance</a>
+          <a href="/broken-links">Links</a>
+          <a href="/crawl-files">Robots/Sitemap</a>
+          <a href="/whois-lookup">Whois</a>
+          <a href="/keyword-density">Keywords</a>
+          <a href="/history-page">History</a>
+          <a href="/support">Support</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero__inner">
+      <span class="hero__pill">Report Archive</span>
+      <h1 class="hero__h1">Scan <span class="hero__gradient">History</span></h1>
+      <p class="hero__sub">Open any saved scan in the analyzer, or remove outdated records.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel__title-row">
+        <h2 class="panel__title">Saved Reports</h2>
+        <button class="btn-outline btn-outline--sm btn-danger" id="clear-history-btn" title="Clear all history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Clear All
+        </button>
+      </div>
+      <p class="panel__desc">Click "Open" to load a full report in analyzer mode.</p>
+      <div id="history-list"><p class="empty">No scans yet. Run your first audit.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">SEO Analyzer</div>
+      <div class="footer__links"><a href="/">Landing</a><a href="/analyzer">Analyzer</a><a href="/performance-metrics">Performance</a><a href="/broken-links">Links</a><a href="/crawl-files">Robots/Sitemap</a><a href="/whois-lookup">Whois</a><a href="/keyword-density">Keywords</a><a href="/support">Support</a></div>
+      <p class="footer__copy">&copy; 2026 SEO Website Analyzer</p>
+    </div>
+  </footer>
+
+  <script src="/js/nav-menu.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>
